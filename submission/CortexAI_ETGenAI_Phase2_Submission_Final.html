@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cortex AI | ET Gen AI Hackathon Phase 2 Submission</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #edf2fa;
+      color: #162033;
+      line-height: 1.55;
+    }
+    .page {
+      width: 100%;
+      min-height: 264mm;
+      margin: 0 0 12px 0;
+      padding: 24px 28px 28px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid #dde5f1;
+      border-radius: 26px;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .brand {
+      font-size: 12px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: #6b46c1;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #7b8cab;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 38px;
+      line-height: 1.06;
+      letter-spacing: -.04em;
+      color: #162033;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      color: #162033;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #162033;
+    }
+    p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #4a5a76;
+    }
+    .lead {
+      font-size: 16px;
+      color: #33455f;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .section {
+      margin-top: 18px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f3;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(58, 80, 130, 0.06);
+    }
+    .soft {
+      background: linear-gradient(145deg, #ede8ff 0%, #f2f6ff 50%, #fff4ee 100%);
+    }
+    .blue {
+      background: linear-gradient(135deg, #edf6ff 0%, #f8fbff 100%);
+    }
+    .amber {
+      background: linear-gradient(135deg, #fff5ea 0%, #fff0dc 100%);
+    }
+    .green {
+      background: linear-gradient(135deg, #eefbf4 0%, #f8fffb 100%);
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .metric {
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid #e3e9f4;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+      color: #162033;
+      letter-spacing: -.03em;
+    }
+    .caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #7b869e;
+    }
+    .footer {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 18px;
+      border-top: 1px solid #e5ebf4;
+      padding-top: 10px;
+      font-size: 12px;
+      color: #7d8cab;
+    }
+    img {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+      border: 1px solid #dfe6f1;
+      background: #ffffff;
+    }
+    ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      color: #42516d;
+      font-size: 14px;
+    }
+    li {
+      margin: 0 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #e2e8f3;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f9fe;
+      color: #52637e;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 11px;
+    }
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .step {
+      border: 1px solid #dfe6f1;
+      border-radius: 18px;
+      padding: 14px;
+      background: #fbfcff;
+      min-height: 116px;
+    }
+    .step .num {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: #7b8cab;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .step .title {
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: #162033;
+    }
+    .architecture {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .arch-box {
+      border: 1px solid #e1e7f2;
+      border-radius: 22px;
+      padding: 18px;
+      background: #ffffff;
+      min-height: 210px;
+      box-shadow: 0 10px 28px rgba(58, 80, 130, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="brand">Cortex AI</div>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">ET Gen AI Hackathon 2026 / Phase 2 Prototype Submission</div>
+        <h1>Cortex AI: a self-healing multi-agent system for autonomous enterprise workflows</h1>
+        <p class="lead">Cortex AI is a workflow command center designed to plan, execute, monitor, recover, and audit complex enterprise processes with minimal human intervention.</p>
+        <p>This submission focuses on a vendor onboarding workflow that includes policy validation, execution steps, controlled chaos injection, fallback recovery, and a visible audit trail. The system is intentionally built to demonstrate autonomous behavior in a way that remains understandable, inspectable, and operationally credible.</p>
+        <div class="metrics">
+          <div class="metric" style="background:#eef1ff;">
+            <div class="eyebrow">Real agents</div>
+            <strong>4</strong>
+          </div>
+          <div class="metric" style="background:#f4efff;">
+            <div class="eyebrow">Virtual agents</div>
+            <strong>4</strong>
+          </div>
+          <div class="metric" style="background:#eefbf4;">
+            <div class="eyebrow">Recovery</div>
+            <strong>Visible</strong>
+          </div>
+          <div class="metric" style="background:#fff1df;">
+            <div class="eyebrow">Audit trail</div>
+            <strong>Live</strong>
+          </div>
+        </div>
+      </div>
+      <div class="card soft">
+        <img src="../submission_assets/video_frames/frame_04_058.33s.jpg" alt="Cortex AI dashboard overview" />
+        <div class="caption">Figure 1. Dashboard overview from the demonstration video.</div>
+      </div>
+    </div>
+    <div class="footer">Use case showcased in this submission: autonomous vendor onboarding with compliance approval, exception handling, and auditable recovery.</div>
+  </section>
+
+  <section class="page">
+    <div class="brand">Problem Statement</div>
+    <h2>Enterprise workflow automation still fails at the moment of exception</h2>
+    <p class="lead">Processes such as procurement, vendor onboarding, and compliance handling are rarely linear. They cross multiple systems, require policy checks, and frequently fail when a dependency breaks or supporting evidence is incomplete.</p>
+    <div class="grid-2 section">
+      <div class="card">
+        <div class="eyebrow">Operational gap</div>
+        <ul>
+          <li>Traditional automation is effective on the happy path but brittle during exceptions.</li>
+          <li>Most systems stop when an API fails, a policy gate rejects a step, or data is incomplete.</li>
+          <li>Human teams must manually diagnose the issue, recover the workflow, and document what happened.</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <div class="eyebrow">Why this matters</div>
+        <ul>
+          <li>Exception-heavy workflows create operational delay and reduce process trust.</li>
+          <li>Manual triage is expensive and scales poorly across large enterprises.</li>
+          <li>Leadership and compliance teams need a clear audit trail, not just outcome status.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section card">
+      <div class="eyebrow">Submission objective</div>
+      <p>Cortex AI addresses this gap by combining planning, execution, compliance validation, failure detection, self-correction, and reasoning visibility in one integrated system. The project is aligned to the Phase 2 challenge by demonstrating depth of autonomy, controlled exception handling, and traceable decision-making.</p>
+    </div>
+    <div class="footer">The goal is not only to automate a workflow, but to make the workflow resilient, explainable, and auditable.</div>
+  </section>
+
+  <section class="page">
+    <div class="brand">Solution Overview</div>
+    <h2>How Cortex AI works</h2>
+    <p class="lead">Cortex AI accepts a business task, decomposes it into ordered steps, validates policy, executes the workflow, injects controlled failures when needed, recovers through fallback logic, and returns reasoning and audit evidence to the user interface.</p>
+    <div class="grid-3 section">
+      <div class="card"><div class="eyebrow">Planner Agent</div><p>Builds the ordered workflow from the mission prompt.</p></div>
+      <div class="card"><div class="eyebrow">Compliance Agent</div><p>Evaluates whether each step may proceed under enterprise policy.</p></div>
+      <div class="card"><div class="eyebrow">Executor Agent</div><p>Selects the appropriate execution mode and attempts the task.</p></div>
+    </div>
+    <div class="grid-3 section">
+      <div class="card"><div class="eyebrow">Sentinel Agent</div><p>Detects failure, retries safely, and records the recovery path.</p></div>
+      <div class="card"><div class="eyebrow">Reasoning Layer</div><p>Turns agent behavior into visible decision narrative.</p></div>
+      <div class="card"><div class="eyebrow">Audit Layer</div><p>Records key decisions, failure reasons, and outcomes.</p></div>
+    </div>
+    <div class="section card soft">
+      <img src="../submission_assets/video_frames/frame_02_029.17s.jpg" alt="Mission control" />
+      <div class="caption">Figure 2. Mission Control showing workflow initiation and chaos actions.</div>
+    </div>
+    <div class="footer">The user experience is designed as a command center rather than a developer console so that business logic remains easy to understand.</div>
+  </section>
+
+  <section class="page">
+    <div class="brand">Architecture</div>
+    <h2>System architecture and technology layout</h2>
+    <div class="architecture">
+      <div class="arch-box">
+        <div class="eyebrow">User interface</div>
+        <h3>Next.js command center</h3>
+        <ul>
+          <li>Mission Control</li>
+          <li>Workflow graph</li>
+          <li>Agent Squad</li>
+          <li>Reasoning Theater</li>
+          <li>Audit Ledger</li>
+        </ul>
+      </div>
+      <div class="arch-box">
+        <div class="eyebrow">Orchestration layer</div>
+        <h3>FastAPI workflow services</h3>
+        <ul>
+          <li>Workflow engine</li>
+          <li>Chaos engine</li>
+          <li>Reasoning logger</li>
+          <li>Structured API responses</li>
+        </ul>
+      </div>
+      <div class="arch-box">
+        <div class="eyebrow">Agent layer</div>
+        <h3>Real and virtual agents</h3>
+        <ul>
+          <li>Planner, Compliance, Executor, Sentinel</li>
+          <li>Monitor, Communicator, Analyst, Recorder</li>
+          <li>Groq → Gemini → simulation fallback</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section card">
+      <div class="eyebrow">Implementation stack</div>
+      <table>
+        <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+        <tr><td>Frontend</td><td>Next.js</td><td>Interactive command center and demo UI</td></tr>
+        <tr><td>Backend</td><td>FastAPI</td><td>Workflow orchestration and API layer</td></tr>
+        <tr><td>Reasoning</td><td>Custom logger</td><td>Agent-by-agent narrative output</td></tr>
+        <tr><td>Planning</td><td>Groq, Gemini, simulation fallback</td><td>Balanced speed, resilience, and demo stability</td></tr>
+      </table>
+    </div>
+    <div class="footer">The architecture was intentionally designed to support both demo reliability and future production extensibility.</div>
+  </section>
+
+  <section class="page">
+    <div class="brand">Hero Workflow</div>
+    <h2>End-to-end vendor onboarding workflow</h2>
+    <p class="lead">The hero scenario used for the prototype is: “Onboard vendor and get compliance approval.” This provides enough operational depth to demonstrate planning, validation, execution, chaos injection, and recovery in one coherent workflow.</p>
+    <div class="workflow">
+      <div class="step"><div class="num">Step 1</div><div class="title">Identify vendor</div></div>
+      <div class="step"><div class="num">Step 2</div><div class="title">Initiate onboarding package</div></div>
+      <div class="step"><div class="num">Step 3</div><div class="title">Prepare compliance dossier</div></div>
+      <div class="step"><div class="num">Step 4</div><div class="title">Review compliance requirements</div></div>
+      <div class="step"><div class="num">Step 5</div><div class="title">Submit for compliance approval</div></div>
+      <div class="step"><div class="num">Step 6</div><div class="title">Finalize onboarding activation</div></div>
+    </div>
+    <div class="section grid-2">
+      <div class="card">
+        <img src="../submission_assets/video_frames/frame_05_072.93s.jpg" alt="Workflow design" />
+        <div class="caption">Figure 3. Workflow design and graph playback in the dashboard.</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">What this workflow demonstrates</div>
+        <ul>
+          <li>Multi-step orchestration across planning, policy, and execution.</li>
+          <li>Clear execution sequence rather than a single opaque action.</li>
+          <li>Visibility into where the workflow currently is and how it progresses.</li>
+          <li>A realistic enterprise process rather than a toy example.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer">This use case was selected because it is intuitive to understand and strong enough to prove autonomous behavior.</div>
+  </section>
+
+  <section class="page">
+    <div class="brand">Chaos Injection and Recovery</div>
+    <h2>Controlled failure as proof of resilience</h2>
+    <p class="lead">Cortex AI is designed to show that the workflow can break and still recover intelligently. The system therefore includes visible chaos injection rather than hiding failure behind a static success-only demo.</p>
+    <div class="grid-2 section">
+      <div class="card amber">
+        <div class="eyebrow">Injected failure modes</div>
+        <ul>
+          <li>API timeout</li>
+          <li>Compliance reject</li>
+          <li>Random system failure</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <div class="eyebrow">Recovery flow</div>
+        <ul>
+          <li>Executor reports the failed primary attempt.</li>
+          <li>Sentinel inspects the failure reason.</li>
+          <li>Fallback logic is applied when the error is recoverable.</li>
+          <li>The workflow continues and the outcome is recorded.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section grid-2">
+      <div class="card">
+        <img src="../submission_assets/video_frames/frame_09_131.30s.jpg" alt="Chaos mode screenshot" />
+        <div class="caption">Figure 4. Chaos mode and workflow state from the live demo.</div>
+      </div>
+      <div class="card">
+        <img src="../submission_assets/video_frames/frame_10_145.87s.jpg" alt="Execution ledger screenshot" />
+        <div class="caption">Figure 5. Execution and recovery evidence from the operation ledger.</div>
+      </div>
+    </div>
+    <div class="footer">The visible failure-to-recovery transition is the strongest differentiator in the current prototype.</div>
+  </section>
+
+  <section class="page">
+    <div class="brand">Reasoning and Auditability</div>
+    <h2>Decision visibility instead of raw logs</h2>
+    <p class="lead">The reasoning layer was intentionally designed to expose the thought process of each agent in business-readable language. This ensures the system remains explainable instead of behaving like a black box.</p>
+    <div class="grid-2 section">
+      <div class="card">
+        <div class="eyebrow">Reasoning layer</div>
+        <ul>
+          <li>Planner explains how the mission was interpreted.</li>
+          <li>Compliance explains whether a step is allowed or blocked.</li>
+          <li>Executor explains the chosen execution path.</li>
+          <li>Sentinel explains why fallback recovery was triggered.</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <div class="eyebrow">Audit layer</div>
+        <ul>
+          <li>Every major decision is recorded with timestamp, reason, and outcome.</li>
+          <li>Recovered steps preserve both the original failure signal and the final strategy.</li>
+          <li>The workflow remains inspectable after the demo, not only during it.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section card">
+      <img src="../submission_assets/video_frames/frame_06_087.53s.jpg" alt="Reasoning theater screenshot" />
+      <div class="caption">Figure 6. Reasoning Theater showing agent-level decisions during workflow execution.</div>
+    </div>
+    <div class="section card">
+      <div class="eyebrow">Why this matters</div>
+      <p>Autonomy without traceability is difficult to trust in an enterprise context. Cortex AI therefore combines execution with reasoning and audit outputs so that both operators and reviewers can understand what happened and why.</p>
+    </div>
+    <div class="footer">Explainability is treated as a product feature, not as a debugging afterthought.</div>
+  </section>
+
+  <section class="page">
+    <div class="brand">Implementation Status and Roadmap</div>
+    <h2>Planned vs implemented scope</h2>
+    <div class="section card">
+      <table>
+        <tr><th>Component</th><th>Current status</th><th>Description</th></tr>
+        <tr><td>PlannerAgent</td><td>Implemented</td><td>Generates ordered workflow steps from the task prompt.</td></tr>
+        <tr><td>ComplianceAgent</td><td>Implemented</td><td>Validates workflow steps before execution.</td></tr>
+        <tr><td>ExecutorAgent</td><td>Implemented</td><td>Runs simulated execution paths including API and validation modes.</td></tr>
+        <tr><td>SentinelAgent</td><td>Implemented</td><td>Handles retries and fallback recovery logic.</td></tr>
+        <tr><td>ChaosEngine</td><td>Implemented</td><td>Injects controlled failure modes for resilience testing.</td></tr>
+        <tr><td>Reasoning Theater</td><td>Implemented</td><td>Displays reasoning narrative from agent activity.</td></tr>
+        <tr><td>Audit Ledger</td><td>Implemented</td><td>Shows timestamped decision trail and outcomes.</td></tr>
+        <tr><td>Persistent database</td><td>Planned</td><td>Future support for historical workflow storage and replay.</td></tr>
+        <tr><td>Enterprise integrations</td><td>Planned</td><td>ERP, approval systems, ticketing, and communication integrations.</td></tr>
+      </table>
+    </div>
+    <div class="section grid-2">
+      <div class="card">
+        <div class="eyebrow">Expected business value</div>
+        <ul>
+          <li>Reduced manual intervention in exception-heavy workflows</li>
+          <li>Faster triage for blocked approvals and failed actions</li>
+          <li>Improved trust through visible policy and audit evidence</li>
+          <li>Better enterprise readiness than a simple one-shot automation demo</li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <img src="../submission_assets/video_frames/frame_12_175.07s.jpg" alt="Final dashboard state" />
+        <div class="caption">Figure 7. Final command-center state used as the closing frame in the demonstration.</div>
+      </div>
+    </div>
+    <div class="section card blue">
+      <div class="eyebrow">Conclusion</div>
+      <p class="lead">Cortex AI demonstrates a practical approach to autonomous enterprise workflows by combining planning, execution, failure detection, fallback recovery, reasoning visibility, and auditability in a single product experience.</p>
+    </div>
+    <div class="footer">This submission is intended as a stable prototype foundation with a clear path toward full enterprise deployment.</div>
+  </section>
+</body>
+</html>

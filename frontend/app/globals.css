@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --background: #edf1fb;
+  --foreground: #121826;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Aptos", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #edf1fb;
+    --foreground: #121826;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Aptos", "Segoe UI", "Helvetica Neue", sans-serif;
+  background-image:
+    radial-gradient(circle at top left, rgba(177, 203, 255, 0.34), transparent 24%),
+    radial-gradient(circle at top right, rgba(255, 224, 206, 0.38), transparent 18%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(237, 241, 251, 0.92));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: #c9d3ea;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes reasoning-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reasoning-fade {
+  opacity: 0;
+  animation: reasoning-fade 0.45s ease-out forwards;
+}
+
+.workflow-node-fade {
+  opacity: 0;
+  animation: reasoning-fade 0.55s ease-out forwards;
+}
+
+.react-flow__controls {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px rgba(116, 136, 177, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: transparent;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  width: 38px;
+  height: 38px;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: 0;
+}
